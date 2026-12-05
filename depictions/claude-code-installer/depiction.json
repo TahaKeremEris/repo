@@ -33,6 +33,12 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "Open a terminal and run `claude`.\n\n**Updates:** `claude-update` (no root needed; works as root too). The `stable` channel is the default; `claude-update --latest` switches to the latest channel, `claude-update --stable` switches back. `claude` also checks for a new version in the background at most once a day and never waits for it (`claude-update --auto off` turns that off). The old copy is deleted after a successful update, so only one build uses disk space.\n\n**Login:** `/login` needs a browser, which iOS cannot open from a terminal. Use `claude setup-token` on another device, or set `ANTHROPIC_API_KEY`. There is no macOS keychain here; credentials fall back to `~/.claude/.credentials.json`.\n\n**If it crashes:** `CLAUDE_IOS_SAFE=1 claude` turns all JIT tiers off (slow, but safest).\n\n**Known limits:** recursive file watching never fires (no FSEvents on iOS). The shim uses a Dopamine-specific call; other jailbreaks are untested. Removing the package deletes the downloaded build, never `~/.claude`.\n\nReplaces the older `com.anthropic.claude-code` package (imcynic) if it is installed."
+        },
+        { "class": "DepictionSeparatorView" },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "Source code (MIT)",
+          "action": "https://github.com/TahaKeremEris/claude-code-ios"
         }
       ]
     },
