@@ -24,7 +24,7 @@
         { "class": "DepictionSeparatorView" },
         { "class": "DepictionHeaderView", "title": "What is inside" },
         { "class": "DepictionTableTextView", "title": "Claude Code", "text": "Downloaded on your device (stable or latest channel)" },
-        { "class": "DepictionTableTextView", "title": "This package", "text": "Scripts + a 70 KB shim library (about 20 KB .deb)" },
+        { "class": "DepictionTableTextView", "title": "This package", "text": "Scripts + a 70 KB shim library + a 50 KB keychain stand-in (about 23 KB .deb)" },
         { "class": "DepictionTableTextView", "title": "Requires", "text": "iOS 15.0+, rootless jailbreak" },
         { "class": "DepictionTableTextView", "title": "Tested on", "text": "iPhone 13, iOS 15.1.1, Dopamine" },
         { "class": "DepictionTableTextView", "title": "Network / disk", "text": "About 130 MB download, about 700 MB free space while updating" },
@@ -32,7 +32,7 @@
         { "class": "DepictionHeaderView", "title": "Usage" },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "Open a terminal and run `claude`.\n\n**Updates:** `claude-update` (no root needed; works as root too). The `stable` channel is the default; `claude-update --latest` switches to the latest channel, `claude-update --stable` switches back. `claude` also checks for a new version in the background at most once a day and never waits for it (`claude-update --auto off` turns that off). The old copy is deleted after a successful update, so only one build uses disk space.\n\n**Login:** `/login` needs a browser, which iOS cannot open from a terminal. Use `claude setup-token` on another device, or set `ANTHROPIC_API_KEY`. There is no macOS keychain here; credentials fall back to `~/.claude/.credentials.json`.\n\n**If it crashes:** `CLAUDE_IOS_SAFE=1 claude` turns all JIT tiers off (slow, but safest).\n\n**Known limits:** recursive file watching never fires (no FSEvents on iOS). The shim uses a Dopamine-specific call; other jailbreaks are untested. Removing the package deletes the downloaded build, never `~/.claude`.\n\nReplaces the older `com.anthropic.claude-code` package (imcynic) if it is installed."
+          "markdown": "Open a terminal and run `claude`.\n\n**Updates:** `claude-update` (no root needed; works as root too). The `stable` channel is the default; `claude-update --latest` switches to the latest channel, `claude-update --stable` switches back. `claude` also checks for a new version in the background at most once a day and never waits for it (`claude-update --auto off` turns that off). The old copy is deleted after a successful update, so only one build uses disk space.\n\n**Login:** run `claude`, type `/login`, open the link it prints on another device, sign in and paste the code back. Alternatives: `claude setup-token` on another device, or `ANTHROPIC_API_KEY`. There is no macOS keychain on iOS; the login is kept in `~/.claude/.credentials.json` (plain text, mode 0600). Updating from 2.0.0: run `/login` once more.\n\n**If it crashes:** `CLAUDE_IOS_SAFE=1 claude` turns all JIT tiers off (slow, but safest).\n\n**Known limits:** recursive file watching never fires (no FSEvents on iOS). The shim uses a Dopamine-specific call; other jailbreaks are untested. Removing the package deletes the downloaded build, never `~/.claude`.\n\nReplaces the older `com.anthropic.claude-code` package (imcynic) if it is installed."
         },
         { "class": "DepictionSeparatorView" },
         {
@@ -46,6 +46,8 @@
       "tabname": "Changelog",
       "class": "DepictionStackView",
       "views": [
+        { "class": "DepictionSubheaderView", "title": "2.0.1" },
+        { "class": "DepictionMarkdownView", "markdown": "Fixes `/login` ending with \"Couldn't save your login\" (the macOS Keychain's `security` command does not exist on iOS). A small stand-in makes Claude Code store the login in `~/.claude/.credentials.json` instead. After updating, run `/login` once more." },
         { "class": "DepictionSubheaderView", "title": "2.0.0" },
         { "class": "DepictionMarkdownView", "markdown": "First release. Runs the current native Claude Code (downloaded from Anthropic and adapted on the device) with `claude-update`, stable/latest channels and a daily background update check." }
       ]

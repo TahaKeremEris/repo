@@ -18,7 +18,7 @@
 </head>
 <body>
 <h1>Claude Code Installer (unofficial)</h1>
-<p class="sub">Version 2.0.0 · iOS 15+ · rootless</p>
+<p class="sub">Version 2.0.1 · iOS 15+ · rootless</p>
 
 <p class="note"><b>Unofficial.</b> Not affiliated with, endorsed by or sponsored by Anthropic.
 "Claude" and "Claude Code" are trademarks of Anthropic, PBC.</p>
@@ -37,7 +37,7 @@ check) before it replaces the working one. If the test fails, your current versi
 <h2>What is inside</h2>
 <table>
   <tr><td>Claude Code</td><td>Downloaded on your device (stable or latest channel)</td></tr>
-  <tr><td>This package</td><td>Scripts + a 70 KB shim library (about 20 KB .deb). No Node.js, no Claude Code bytes.</td></tr>
+  <tr><td>This package</td><td>Scripts + a 70 KB shim library + a 50 KB stand-in for the macOS <code>security</code> command (about 23 KB .deb). No Node.js, no Claude Code bytes.</td></tr>
   <tr><td>Needs</td><td>iOS 15.0+, rootless jailbreak, internet during install and updates</td></tr>
   <tr><td>Tested on</td><td>iPhone 13, iOS 15.1.1, Dopamine</td></tr>
   <tr><td>Network / disk</td><td>About 130 MB download, about 700 MB free space while updating</td></tr>
@@ -49,9 +49,7 @@ check) before it replaces the working one. If the test fails, your current versi
 <code>claude-update --latest</code> switches to the latest channel and <code>claude-update --stable</code> switches back.
 <code>claude</code> also checks for a new version in the background at most once a day and never waits for it
 (<code>claude-update --auto off</code> turns that off). The old copy is deleted after a successful update, so only one build uses disk space.</p>
-<p><b>Login:</b> <code>/login</code> needs a browser, which iOS cannot open from a terminal. Use <code>claude setup-token</code> on another
-device, or set <code>ANTHROPIC_API_KEY</code>. There is no macOS keychain here; credentials fall back to
-<code>~/.claude/.credentials.json</code>.</p>
+<p><b>Login:</b> run <code>claude</code>, type <code>/login</code>, open the link it prints on another device (PC or phone browser), sign in and paste the code back. Alternatives: <code>claude setup-token</code> on another device (then <code>CLAUDE_CODE_OAUTH_TOKEN</code>), or <code>ANTHROPIC_API_KEY</code>. There is no macOS keychain on iOS; the login is kept in <code>~/.claude/.credentials.json</code> (plain text, mode 0600). Updating from 2.0.0: run <code>/login</code> once more.</p>
 <p><b>If it crashes:</b> <code>CLAUDE_IOS_SAFE=1 claude</code> turns all JIT tiers off (slow, but safest).</p>
 <p><b>Repair / reinstall:</b> <code>claude-update --force</code></p>
 
@@ -67,6 +65,7 @@ downloaded build and never touches <code>~/.claude</code>.</p>
 <p>Open source (MIT): <a href="https://github.com/TahaKeremEris/claude-code-ios">github.com/TahaKeremEris/claude-code-ios</a></p>
 
 <h2>Changelog</h2>
+<p><b>2.0.1</b> · Fixes <code>/login</code> ending with "Couldn't save your login" (the macOS Keychain's <code>security</code> command does not exist on iOS). A small stand-in makes Claude Code store the login in <code>~/.claude/.credentials.json</code> instead. After updating, run <code>/login</code> once more.</p>
 <p><b>2.0.0</b> · First release. Runs the current native Claude Code (downloaded from Anthropic and adapted on the device) with
 <code>claude-update</code>, stable/latest channels and a daily background update check.</p>
 </body>

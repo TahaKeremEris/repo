@@ -1,0 +1,57 @@
+{
+  "minVersion": "0.1",
+  "class": "DepictionTabView",
+  "headerImage": "",
+  "tintColor": "#2ec4a6",
+  "tabs": [
+    {
+      "tabname": "Details",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**Unofficial.** Not affiliated with, endorsed by or sponsored by Anthropic. \"Claude\" and \"Claude Code\" are trademarks of Anthropic, PBC. CodeTerm does not contain Claude Code."
+        },
+        { "class": "DepictionSeparatorView" },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**Terminal for Claude Code (unofficial).** A terminal app for rootless jailbreaks, built for running the `claude` command comfortably: an offline **xterm.js** terminal engine, tabs for several sessions, a project folder picker, a sessions browser, a command palette and copy/paste that works."
+        },
+        { "class": "DepictionSeparatorView" },
+        { "class": "DepictionHeaderView", "title": "Features" },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**Copy / paste:** the *Select* button opens the whole buffer (scrollback + screen) as plain text with normal iOS selection and *Copy*; also *Copy all*, *Copy screen*, *Last output*, *Last reply*. A Paste button and a long-press menu (Paste / Select / Copy screen) use bracketed paste when the app asks for it. Tap a URL to open it in Safari (needed for `/login`).\n\n**Keyboard:** a bar above the keyboard with Esc, Tab, Shift+Tab, Ctrl, Alt, arrows, Ctrl-C, Ctrl-D, new line (Esc+Enter), `/ @ ! # ~ |`. Hardware keyboards are supported.\n\n**Tabs:** *Claude Code* or *Shell* (`zsh -l`) in any folder, with a folder picker and recent folders. Sessions keep running while you switch tabs; when a process ends you see its exit code and can restart it.\n\n**Sessions:** lists your past Claude Code sessions (`~/.claude/projects`) and resumes one in a new tab with `claude --resume`. Swipe left to delete a session (moved to a CodeTerm trash for 7 days; a session open in a tab is protected), swipe right to copy its ID, or tap *Edit* to delete several at once.\n\n**Command palette:** /agents, /resume, /model, /compact, /clear, /cost, /context, /mcp, /init, /login, /permissions, Esc, Ctrl-B.\n\n**Settings:** font size (pinch to zoom), dark/light theme, scrollback (10000 lines by default), keep the screen awake while a task runs."
+        },
+        { "class": "DepictionSeparatorView" },
+        { "class": "DepictionHeaderView", "title": "Details" },
+        { "class": "DepictionTableTextView", "title": "Requires", "text": "iOS 15.0+, rootless jailbreak, zsh" },
+        { "class": "DepictionTableTextView", "title": "Claude tab", "text": "needs the Claude Code Installer (unofficial) package" },
+        { "class": "DepictionTableTextView", "title": "Terminal engine", "text": "xterm.js 5.5.0 (MIT), bundled, no network" },
+        { "class": "DepictionTableTextView", "title": "Tested on", "text": "iPhone 13, iOS 15.1.1, Dopamine" },
+        { "class": "DepictionSeparatorView" },
+        { "class": "DepictionHeaderView", "title": "Limits" },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "iOS suspends apps in the background after about 30 seconds. CodeTerm asks for a short background task, but after that your sessions stay open and pause until you return; if iOS removes the app from memory, its processes are ended. No audio or other keep-alive tricks are used."
+        },
+        { "class": "DepictionSeparatorView" },
+        {
+          "class": "DepictionTableButtonView",
+          "title": "Source code (MIT)",
+          "action": "https://github.com/TahaKeremEris/codeterm"
+        }
+      ]
+    },
+    {
+      "tabname": "Changelog",
+      "class": "DepictionStackView",
+      "views": [
+        { "class": "DepictionSubheaderView", "title": "1.0.2" },
+        { "class": "DepictionMarkdownView", "markdown": "Sessions list: swipe left to delete a session (its transcript and per-session data are moved to a CodeTerm trash and removed after 7 days; a session that is open in a tab cannot be deleted), swipe right to copy the session ID, and an *Edit* button for multi-select delete. Turkish and English." },
+        { "class": "DepictionSubheaderView", "title": "1.0.1" },
+        { "class": "DepictionMarkdownView", "markdown": "First release: xterm.js terminal, Claude/Shell tabs, folder picker, sessions browser, command palette, copy sheet, keyboard bar, settings. Settings and open tabs are saved reliably; toolbar and exit-bar labels fit in Turkish." }
+      ]
+    }
+  ]
+}

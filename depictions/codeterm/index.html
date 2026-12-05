@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeTerm</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.5 -apple-system, system-ui, sans-serif; max-width: 640px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .sub { opacity: .7; margin: 0 0 16px; }
+  code { font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; }
+  td { padding: 6px 0; border-bottom: 1px solid rgba(128,128,128,.25); }
+  td:first-child { opacity: .7; width: 40%; }
+  .note { padding: 10px 12px; border-radius: 8px; background: rgba(128,128,128,.15); }
+  img.icon { width: 64px; height: 64px; border-radius: 14px; float: right; margin-left: 12px; }
+</style>
+</head>
+<body>
+<img class="icon" src="icon.png" alt="">
+<h1>CodeTerm</h1>
+<p class="sub">Terminal for Claude Code (unofficial) · Version 1.0.2 · iOS 15+ · rootless</p>
+
+<p class="note"><b>Unofficial.</b> Not affiliated with, endorsed by or sponsored by Anthropic.
+"Claude" and "Claude Code" are trademarks of Anthropic, PBC. CodeTerm does not contain Claude Code.</p>
+
+<p>A terminal app for rootless jailbreaks, built for running the <code>claude</code> command comfortably: an xterm.js terminal engine (offline),
+tabs for several sessions, a project folder picker, a sessions browser, a command palette and reliable copy and paste.</p>
+
+<h2>Features</h2>
+<ul>
+  <li><b>Copy / paste that works:</b> a Select sheet shows the whole buffer as plain text with normal iOS selection and Copy; Copy all, Copy screen, Last output, Last reply; Paste button and long-press menu; bracketed paste; tap a URL to open it in Safari.</li>
+  <li><b>Keyboard bar:</b> Esc, Tab, Shift+Tab, Ctrl, Alt, arrows, Ctrl-C, Ctrl-D, new line, <code>/ @ ! # ~ |</code> and more. Hardware keyboards supported.</li>
+  <li><b>Tabs:</b> Claude Code or Shell (zsh) tabs in any folder; sessions keep running while you switch.</li>
+  <li><b>Sessions:</b> lists your past Claude Code sessions and resumes one with <code>claude --resume</code>. Swipe left to delete one (moved to a CodeTerm trash for 7 days; a session open in a tab is protected), swipe right to copy its ID, or use Edit to delete several at once.</li>
+  <li><b>Command palette:</b> /agents, /resume, /model, /compact, /clear, /cost, /context, /mcp, /init, /login, /permissions, Esc, Ctrl-B.</li>
+  <li><b>Settings:</b> font size (pinch to zoom), dark / light theme, scrollback, keep the screen awake while a task runs.</li>
+</ul>
+
+<table>
+  <tr><td>Requires</td><td>iOS 15.0+, rootless jailbreak (Dopamine), zsh</td></tr>
+  <tr><td>For the Claude tab</td><td>the "Claude Code Installer (unofficial)" package</td></tr>
+  <tr><td>Terminal engine</td><td>xterm.js 5.5.0 (MIT)</td></tr>
+  <tr><td>Tested on</td><td>iPhone 13, iOS 15.1.1, Dopamine</td></tr>
+</table>
+
+<h2>Source code</h2>
+<p>Open source (MIT): <a href="https://github.com/TahaKeremEris/codeterm">github.com/TahaKeremEris/codeterm</a></p>
+
+<h2>Changelog</h2>
+<p><b>1.0.2</b> – Sessions list: swipe left to delete (transcript and per-session data go to a CodeTerm trash and are removed after 7 days; a session open in a tab cannot be deleted), swipe right to copy the session ID, Edit for multi-select delete.</p>
+<p><b>1.0.1</b> – First release: xterm.js terminal, Claude/Shell tabs, folder picker, sessions browser, command palette, copy sheet, keyboard bar, settings. Settings and open tabs are saved reliably; toolbar and exit-bar labels fit in Turkish.</p>
+
+<h2>Limits</h2>
+<p>iOS suspends apps in the background after about 30 seconds. Sessions stay open but pause until you return to the app; if iOS removes the app from memory its processes are ended.</p>
+</body>
+</html>

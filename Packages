@@ -19,6 +19,36 @@ MD5sum: 280406f0a6a03c8848db561bc2123bbf
 SHA1: bd25724e16db2c5c0d51c860879a8b5daef0212e
 SHA256: c7b7ca45d72d324ddc47ba63e1c9740d185bef3a31978a56fd5ffb0929771227
 
+Package: dev.tahakerem.codeterm
+Name: CodeTerm
+Description: Terminal for Claude Code (unofficial)
+ UNOFFICIAL. Not affiliated with, endorsed by or sponsored by Anthropic.
+ .
+ A terminal app for rootless jailbreaks (iOS 15+) built for running Claude
+ Code. xterm.js terminal engine, tabs for several sessions, a project folder
+ picker, a sessions browser (resume any past Claude Code session), a command
+ palette, and a native copy sheet with normal iOS text selection.
+ .
+ Runs the "claude" command from the Claude Code Installer package (a separate
+ package) or a normal zsh login shell. CodeTerm does not contain Claude Code.
+Maintainer: Taha Kerem Eris
+Author: Taha Kerem Eris
+Section: Terminal Support
+Depends: firmware (>= 15.0), zsh
+Recommends: dev.tahakerem.claude-code-installer
+Priority: optional
+Depiction: https://repo.tahakerem.dev/depictions/codeterm/
+SileoDepiction: https://repo.tahakerem.dev/depictions/codeterm/depiction.json
+Icon: https://repo.tahakerem.dev/depictions/codeterm/icon.png
+Architecture: iphoneos-arm64
+Version: 1.0.2
+Installed-Size: 912
+Filename: debs/dev.tahakerem.codeterm_1.0.2_iphoneos-arm64.deb
+Size: 228030
+MD5sum: bed4efe98c8d380fb2e0426fd6898e40
+SHA1: 3a42140efb6423b65e67f668671ce28123321f1d
+SHA256: fb14332923e489f60420aaf621213c89ba871729175386e8669612d9301ea032
+
 Package: dev.tahakerem.claude-code-installer
 Name: Claude Code Installer (unofficial)
 Description: Unofficial installer: runs Claude Code on rootless iOS 15+
@@ -47,10 +77,10 @@ Replaces: com.anthropic.claude-code
 Depiction: https://repo.tahakerem.dev/depictions/claude-code-installer/
 SileoDepiction: https://repo.tahakerem.dev/depictions/claude-code-installer/depiction.json
 Architecture: iphoneos-arm64
-Version: 2.0.0
-Installed-Size: 115
-Filename: debs/dev.tahakerem.claude-code-installer_2.0.0_iphoneos-arm64.deb
-Size: 20504
-MD5sum: 5036405abf87b90ba346bafec7683580
-SHA1: 0feb47593d8cda00a22af6ec17aa139ec3ead86b
-SHA256: b64a326032ae810524727c0f9ec8eb13897064cf47c52975fe3984d1a72648e4
+Version: 2.0.1
+Installed-Size: 166
+Filename: debs/dev.tahakerem.claude-code-installer_2.0.1_iphoneos-arm64.deb
+Size: 23440
+MD5sum: b50625522d4a7cd77c2523dc6578f25e
+SHA1: 8deac43988a282748d2b2805ac71e34dc8d43f86
+SHA256: 41bfd1006d556ce93a1fb79021b82933f2ce66a6b63e788cae737a735612090d
