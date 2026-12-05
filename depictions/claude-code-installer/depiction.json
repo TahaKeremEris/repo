@@ -1,0 +1,48 @@
+{
+  "minVersion": "0.1",
+  "class": "DepictionTabView",
+  "headerImage": "",
+  "tintColor": "#ff3b30",
+  "tabs": [
+    {
+      "tabname": "Details",
+      "class": "DepictionStackView",
+      "views": [
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**Unofficial.** Not affiliated with, endorsed by or sponsored by Anthropic. \"Claude\" and \"Claude Code\" are trademarks of Anthropic, PBC."
+        },
+        { "class": "DepictionSeparatorView" },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Adds the `claude` command to a rootless jailbreak and runs the **current native Claude Code** on iOS 15+. This package does **not** contain Claude Code. When you install it (or run `claude-update`) it downloads the official **macOS arm64** build from Anthropic's release server, checks its SHA-256 against Anthropic's manifest and adapts it on your device so it runs on iOS."
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "**How it is adapted:** the Mach-O platform tag is changed to iOS 15, a few functions that do not exist on iOS 15 are redirected to a small shim library shipped with this package (source is public), and the result is signed locally with `ldid`. A new build is self-tested (`claude --version`, and `claude -p` without a login must reach the sign-in check) before it replaces the working one; if the test fails, your current version stays."
+        },
+        { "class": "DepictionSeparatorView" },
+        { "class": "DepictionHeaderView", "title": "What is inside" },
+        { "class": "DepictionTableTextView", "title": "Claude Code", "text": "Downloaded on your device (stable or latest channel)" },
+        { "class": "DepictionTableTextView", "title": "This package", "text": "Scripts + a 70 KB shim library (about 20 KB .deb)" },
+        { "class": "DepictionTableTextView", "title": "Requires", "text": "iOS 15.0+, rootless jailbreak" },
+        { "class": "DepictionTableTextView", "title": "Tested on", "text": "iPhone 13, iOS 15.1.1, Dopamine" },
+        { "class": "DepictionTableTextView", "title": "Network / disk", "text": "About 130 MB download, about 700 MB free space while updating" },
+        { "class": "DepictionSeparatorView" },
+        { "class": "DepictionHeaderView", "title": "Usage" },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "Open a terminal and run `claude`.\n\n**Updates:** `claude-update` (no root needed; works as root too). The `stable` channel is the default; `claude-update --latest` switches to the latest channel, `claude-update --stable` switches back. `claude` also checks for a new version in the background at most once a day and never waits for it (`claude-update --auto off` turns that off). The old copy is deleted after a successful update, so only one build uses disk space.\n\n**Login:** `/login` needs a browser, which iOS cannot open from a terminal. Use `claude setup-token` on another device, or set `ANTHROPIC_API_KEY`. There is no macOS keychain here; credentials fall back to `~/.claude/.credentials.json`.\n\n**If it crashes:** `CLAUDE_IOS_SAFE=1 claude` turns all JIT tiers off (slow, but safest).\n\n**Known limits:** recursive file watching never fires (no FSEvents on iOS). The shim uses a Dopamine-specific call; other jailbreaks are untested. Removing the package deletes the downloaded build, never `~/.claude`.\n\nReplaces the older `com.anthropic.claude-code` package (imcynic) if it is installed."
+        }
+      ]
+    },
+    {
+      "tabname": "Changelog",
+      "class": "DepictionStackView",
+      "views": [
+        { "class": "DepictionSubheaderView", "title": "2.0.0" },
+        { "class": "DepictionMarkdownView", "markdown": "First release. Runs the current native Claude Code (downloaded from Anthropic and adapted on the device) with `claude-update`, stable/latest channels and a daily background update check." }
+      ]
+    }
+  ]
+}

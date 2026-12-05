@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code Installer (unofficial)</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.5 -apple-system, system-ui, sans-serif; max-width: 640px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .sub { opacity: .7; margin: 0 0 16px; }
+  code { font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; }
+  td { padding: 6px 0; border-bottom: 1px solid rgba(128,128,128,.25); }
+  td:first-child { opacity: .7; width: 40%; }
+  .note { padding: 10px 12px; border-radius: 8px; background: rgba(128,128,128,.15); }
+</style>
+</head>
+<body>
+<h1>Claude Code Installer (unofficial)</h1>
+<p class="sub">Version 2.0.0 · iOS 15+ · rootless</p>
+
+<p class="note"><b>Unofficial.</b> Not affiliated with, endorsed by or sponsored by Anthropic.
+"Claude" and "Claude Code" are trademarks of Anthropic, PBC.</p>
+
+<p>Adds the <code>claude</code> command to a rootless jailbreak and runs the <b>current native Claude Code</b> on iOS 15+.
+This package does <b>not</b> contain Claude Code. When you install it (or run <code>claude-update</code>) it downloads the
+official <b>macOS arm64</b> build from Anthropic's release server, checks its SHA-256 against Anthropic's manifest and
+adapts it on your device so it runs on iOS.</p>
+
+<h2>How it is adapted</h2>
+<p>The Mach-O platform tag is changed to iOS 15, a few functions that do not exist on iOS 15 are redirected to a small shim
+library shipped with this package (the source is public), and the result is signed locally with <code>ldid</code>.
+A new build is self-tested (<code>claude --version</code>, and <code>claude -p</code> without a login must reach the sign-in
+check) before it replaces the working one. If the test fails, your current version stays.</p>
+
+<h2>What is inside</h2>
+<table>
+  <tr><td>Claude Code</td><td>Downloaded on your device (stable or latest channel)</td></tr>
+  <tr><td>This package</td><td>Scripts + a 70 KB shim library (about 20 KB .deb). No Node.js, no Claude Code bytes.</td></tr>
+  <tr><td>Needs</td><td>iOS 15.0+, rootless jailbreak, internet during install and updates</td></tr>
+  <tr><td>Tested on</td><td>iPhone 13, iOS 15.1.1, Dopamine</td></tr>
+  <tr><td>Network / disk</td><td>About 130 MB download, about 700 MB free space while updating</td></tr>
+</table>
+
+<h2>Usage</h2>
+<p>Open a terminal and run <code>claude</code>.</p>
+<p><b>Updates:</b> <code>claude-update</code> (no root needed; works as root too). The <code>stable</code> channel is the default;
+<code>claude-update --latest</code> switches to the latest channel and <code>claude-update --stable</code> switches back.
+<code>claude</code> also checks for a new version in the background at most once a day and never waits for it
+(<code>claude-update --auto off</code> turns that off). The old copy is deleted after a successful update, so only one build uses disk space.</p>
+<p><b>Login:</b> <code>/login</code> needs a browser, which iOS cannot open from a terminal. Use <code>claude setup-token</code> on another
+device, or set <code>ANTHROPIC_API_KEY</code>. There is no macOS keychain here; credentials fall back to
+<code>~/.claude/.credentials.json</code>.</p>
+<p><b>If it crashes:</b> <code>CLAUDE_IOS_SAFE=1 claude</code> turns all JIT tiers off (slow, but safest).</p>
+<p><b>Repair / reinstall:</b> <code>claude-update --force</code></p>
+
+<h2>Known limits</h2>
+<p>Recursive file watching never fires (there is no FSEvents on iOS). The shim uses a Dopamine-specific call; other jailbreaks
+are untested. Anthropic's manifest signature is not verified, only the SHA-256 over HTTPS. Removing the package deletes the
+downloaded build and never touches <code>~/.claude</code>.</p>
+
+<h2>Replaces</h2>
+<p>Replaces the older <code>com.anthropic.claude-code</code> package (imcynic) if it is installed.</p>
+
+<h2>Changelog</h2>
+<p><b>2.0.0</b> · First release. Runs the current native Claude Code (downloaded from Anthropic and adapted on the device) with
+<code>claude-update</code>, stable/latest channels and a daily background update check.</p>
+</body>
+</html>

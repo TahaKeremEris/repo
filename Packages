@@ -18,3 +18,39 @@ Size: 4470
 MD5sum: 280406f0a6a03c8848db561bc2123bbf
 SHA1: bd25724e16db2c5c0d51c860879a8b5daef0212e
 SHA256: c7b7ca45d72d324ddc47ba63e1c9740d185bef3a31978a56fd5ffb0929771227
+
+Package: dev.tahakerem.claude-code-installer
+Name: Claude Code Installer (unofficial)
+Description: Unofficial installer: runs Claude Code on rootless iOS 15+
+ UNOFFICIAL. Not affiliated with, endorsed by or sponsored by Anthropic.
+ .
+ Installs the "claude" command for rootless jailbreaks (iOS 15 and later).
+ This package does not contain Claude Code. It downloads the official
+ Claude Code macOS arm64 build from Anthropic's release server, verifies its
+ SHA-256 against Anthropic's manifest and adapts it on the device so it runs
+ on iOS (platform tag, a small shim library, ldid signature).
+ .
+ "claude-update" installs and updates the stable (default) or latest channel;
+ a once-a-day background check keeps it current. A new build that fails its
+ self-test is never installed.
+ .
+ Tested on an iPhone 13 with iOS 15.1.1 and Dopamine. Log in with /login
+ inside Claude Code, "claude setup-token", or set ANTHROPIC_API_KEY.
+Maintainer: Taha Kerem Eris
+Author: Taha Kerem Eris
+Section: Development
+Depends: firmware (>= 15.0), python3, ldid, curl, ca-certificates, coreutils, zstd, dash, bash, ripgrep
+Recommends: git
+Priority: optional
+Conflicts: com.anthropic.claude-code
+Replaces: com.anthropic.claude-code
+Depiction: https://repo.tahakerem.dev/depictions/claude-code-installer/
+SileoDepiction: https://repo.tahakerem.dev/depictions/claude-code-installer/depiction.json
+Architecture: iphoneos-arm64
+Version: 2.0.0
+Installed-Size: 115
+Filename: debs/dev.tahakerem.claude-code-installer_2.0.0_iphoneos-arm64.deb
+Size: 20504
+MD5sum: 5036405abf87b90ba346bafec7683580
+SHA1: 0feb47593d8cda00a22af6ec17aa139ec3ead86b
+SHA256: b64a326032ae810524727c0f9ec8eb13897064cf47c52975fe3984d1a72648e4
